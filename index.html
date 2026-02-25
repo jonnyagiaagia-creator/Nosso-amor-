@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>3 Anos de Nós</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Crimson+Text:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  background:#0a0a0a;
+  color:#f1f1f1;
+  font-family:'Crimson Text', serif;
+  text-align:center;
+}
+
+section{
+  max-width:900px;
+  margin:auto;
+  padding:90px 20px;
+}
+
+h1,h2{
+  font-family:'Cinzel', serif;
+  letter-spacing:3px;
+  color:#c62828;
+  margin-bottom:30px;
+}
+
+h1{ font-size:42px; }
+h2{ font-size:30px; }
+
+p{
+  font-size:20px;
+  line-height:2;
+}
+
+.legenda{
+  margin-top:15px;
+  font-size:19px;
+  color:#e0e0e0;
+}
+
+img{
+  max-width:100%;
+  border-radius:18px;
+  margin-top:25px;
+  box-shadow:0 0 35px rgba(198,40,40,0.35);
+}
+
+.cover{
+  min-height:100vh;
+  background:
+    linear-gradient(to bottom, rgba(0,0,0,0.75), #0a0a0a),
+    url("fotos/capa.jpg") center/cover no-repeat;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+button{
+  background:#c62828;
+  color:white;
+  border:none;
+  padding:16px 42px;
+  border-radius:50px;
+  font-size:17px;
+  cursor:pointer;
+  font-family:'Cinzel', serif;
+  letter-spacing:2px;
+}
+
+#contador,#regressiva{
+  font-size:22px;
+  margin-top:25px;
+}
+
+#carta{
+  display:none;
+  text-align:left;
+  margin-top:50px;
+}
+
+audio{ display:none; }
+</style>
+</head>
+
+<body>
+
+<audio id="musica" autoplay loop muted>
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<section class="cover">
+  <h1>3 Anos ao Seu Lado</h1>
+  <p>Desde 25 de fevereiro de 2023</p>
+</section>
+
+<section>
+  <h2>Onde Tudo Começou</h2>
+  <img src="fotos/banco.jpg">
+  <p class="legenda">Foi ali, em silêncio, que meu coração decidiu ficar.</p>
+</section>
+
+<section>
+  <h2>Nosso Início</h2>
+  <img src="fotos/praia.jpg">
+  <p class="legenda">Entre risadas leves e pés na areia, o amor nasceu sem pressa.</p>
+</section>
+
+<section>
+  <h2>A Vida Acontecendo</h2>
+  <img src="fotos/cidade.jpg">
+  <p class="legenda">O mundo seguia seu ritmo, e eu seguia ao seu lado.</p>
+</section>
+
+<section>
+  <h2>Quando Foi Difícil</h2>
+  <img src="fotos/uniforme.jpg">
+  <p class="legenda">Quando pesou, eu fiquei. Porque amar você sempre valeu.</p>
+</section>
+
+<section>
+  <h2>Lado a Lado</h2>
+  <img src="fotos/moto.jpg">
+  <p class="legenda">Não importa o caminho. Se for com você, eu vou.</p>
+</section>
+
+<section>
+  <h2>Ela</h2>
+  <img src="fotos/ela.jpg">
+  <p class="legenda">Força, calma e amor. A mulher que eu admiro todos os dias.</p>
+</section>
+
+<section>
+  <h2>Nós</h2>
+  <img src="fotos/selfie.jpg">
+  <p class="legenda">Não foi sorte. Foi escolha. Todos os dias.</p>
+</section>
+
+<section>
+  <h2>Nosso Tempo</h2>
+  <div id="contador"></div>
+  <div id="regressiva"></div>
+</section>
+
+<section>
+  <h2>Leia Com o Coração</h2>
+  <button onclick="abrirCarta()">ABRIR CARTA</button>
+
+  <div id="carta">
+    <p>
+      Meu amor,<br><br>
+      Três anos não são apenas datas. São escolhas feitas todos os dias.<br><br>
+      Desde o começo, você não chegou fazendo barulho. Você chegou ficando.
+      E ficou nos dias fáceis, nos dias leves e, principalmente, nos dias difíceis.<br><br>
+      Amar você me ensinou a ser firme, a cuidar e a permanecer.
+      Me ensinou que amor de verdade não foge quando pesa.<br><br>
+      Eu não prometo perfeição. Prometo presença.
+      Prometo continuar escolhendo você, mesmo quando o mundo exigir mais força do que palavras.<br><br>
+      Obrigado por ser meu lar, minha paz e minha melhor escolha.<br><br>
+      <strong>Eu te amo. Hoje. Amanhã. Sempre.</strong>
+    </p>
+  </div>
+</section>
+
+<script>
+const audio = document.getElementById("musica");
+document.body.addEventListener("click", () => audio.muted = false, { once:true });
+
+const inicio = new Date(2023,1,25);
+const aniversario = new Date(2026,1,25);
+
+function atualizarContador(){
+  const agora = new Date();
+  const dias = Math.floor((agora - inicio)/(1000*60*60*24));
+  document.getElementById("contador").innerHTML = `❤️ ${dias} dias ao seu lado`;
+}
+setInterval(atualizarContador,1000);
+atualizarContador();
+
+function atualizarRegressiva(){
+  const agora = new Date();
+  const diff = aniversario - agora;
+  if(diff < 0){
+    document.getElementById("regressiva").innerHTML = "É hoje ❤️";
+    return;
+  }
+  const dias = Math.floor(diff/(1000*60*60*24));
+  document.getElementById("regressiva").innerHTML = `⏳ Faltam ${dias} dias`;
+}
+setInterval(atualizarRegressiva,1000);
+atualizarRegressiva();
+
+function abrirCarta(){
+  document.getElementById("carta").style.display="block";
+}
+</script>
+
+</body>
+</html>
